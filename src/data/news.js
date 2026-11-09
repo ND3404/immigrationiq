@@ -1,5 +1,117 @@
 export const newsItems = [
   {
+    id: 75,
+    title: {
+      en: "Cuban Aliens and Florida Man Sentenced for Their Roles in an International Alien Smuggling, Asylum Fraud, and Money Laundering Conspiracy",
+    },
+    date: "November 6, 2026",
+    dateEs: "6 de noviembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "Defendants Responsible for Over 1,700 Fraudulent Asylum Claims",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/cuban-aliens-and-florida-man-sentenced-for-their-roles-in-an-international-alien-smuggling-asylum",
+  },
+  {
+    id: 74,
+    title: {
+      en: "Alien from Canada Charged with Falsely Claiming to be a US Citizen to Register to Vote",
+    },
+    date: "November 3, 2026",
+    dateEs: "3 de noviembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "An alien from Canada was arrested and charged with falsely claiming to be a U.S. citizen to register to vote. The U.S. Attorney’s Office for the Western District of Missouri made the announcement. U.S. Citizenship and Immigration Services assisted the investigation.",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/alien-from-canada-charged-with-falsely-claiming-to-be-a-us-citizen-to-register-to-vote",
+  },
+  {
+    id: 73,
+    title: {
+      en: "Under President Trump’s Leadership, USCIS Takes Unprecedented 2.2 Million Enforcement Actions Protecting Americans Across the Nation",
+    },
+    date: "October 29, 2026",
+    dateEs: "29 de octubre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "Under the leadership of President Donald J. Trump and Secretary of Homeland Security Markwayne Mullin, U.S. Citizenship and Immigration Services is delivering on the Administration’s agenda and putting the American people first.",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/under-president-trumps-leadership-uscis-takes-unprecedented-22-million-enforcement-actions",
+  },
+  {
+    id: 72,
+    title: {
+      en: "Suburban Chicago Man Sentenced for Staging Robberies to Help Others Fraudulently Apply for Immigration Visas",
+    },
+    date: "October 28, 2026",
+    dateEs: "28 de octubre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "A suburban Chicago man has been sentenced to two years in federal prison for conspiring to stage armed robberies so purported victims could apply for U.S. immigration visas reserved for crime victims.",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/suburban-chicago-man-sentenced-for-staging-robberies-to-help-others-fraudulently-apply-for",
+  },
+  {
+    id: 71,
+    title: {
+      en: "Litigation-Related Update: Sileiri Doe Class Members May Request Reopening or Reconsideration of an Adverse Decision Without a Fee",
+    },
+    date: "October 26, 2026",
+    dateEs: "26 de octubre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "On Sept. 28, 2026, the U.S. District Court for the District of Massachusetts issued an order requiring DHS to remediate certain adverse consequences for the class of aliens paroled into the United States after scheduling an appointment through the CBP One mobile app, and whose…",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/alerts/litigation-related-update-sileiri-doe-class-members-may-request-reopening-or-reconsideration-of-an",
+  },
+  {
+    id: 70,
+    title: {
+      en: "Aliens in Idaho Charged for Illegal Voting",
+    },
+    date: "October 22, 2026",
+    dateEs: "22 de octubre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "U.S. Citizenship and Immigration Services assisted an investigation that resulted in charges against two Canadian aliens residing in eastern Idaho for unlawfully voting in the 2022 general election.",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/aliens-in-idaho-charged-for-illegal-voting",
+  },
+  {
+    id: 69,
+    title: {
+      en: "Grocery Store Manager Convicted of Immigration Document Fraud, Obstruction of Two Federal Labor Investigations, and Conspiracy",
+    },
+    date: "October 22, 2026",
+    dateEs: "22 de octubre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "U.S. Citizenship and Immigration Services provided pivotal assistance to the case resulting in the conviction of Karla Montoya, 45, of Sacramento.",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/grocery-store-manager-convicted-of-immigration-document-fraud-obstruction-of-two-federal-labor",
+  },
+  {
+    id: 68,
+    title: {
+      en: "Six Charged in Large-Scale Marriage Fraud Ring",
+    },
+    date: "October 22, 2026",
+    dateEs: "22 de octubre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "Six individuals in Massachusetts have been charged with allegedly arranging sham marriages to fraudulently obtain immigration status for illegal aliens.",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/six-charged-in-large-scale-marriage-fraud-ring",
+  },
+  {
     id: 67,
     title: {
       en: "Liberian Child Rapist Convicted of Naturalization Fraud, Denaturalized, and Judicially Ordered Removed from the U.S.",
