@@ -1,6 +1,6 @@
 export const newsItems = [
   {
-    id: 75,
+    id: 77,
     title: {
       en: "Cuban Aliens and Florida Man Sentenced for Their Roles in an International Alien Smuggling, Asylum Fraud, and Money Laundering Conspiracy",
     },
@@ -14,7 +14,7 @@ export const newsItems = [
     url: "https://www.uscis.gov/newsroom/news-releases/cuban-aliens-and-florida-man-sentenced-for-their-roles-in-an-international-alien-smuggling-asylum",
   },
   {
-    id: 74,
+    id: 76,
     title: {
       en: "Alien from Canada Charged with Falsely Claiming to be a US Citizen to Register to Vote",
     },
@@ -28,7 +28,7 @@ export const newsItems = [
     url: "https://www.uscis.gov/newsroom/news-releases/alien-from-canada-charged-with-falsely-claiming-to-be-a-us-citizen-to-register-to-vote",
   },
   {
-    id: 73,
+    id: 75,
     title: {
       en: "Under President Trump’s Leadership, USCIS Takes Unprecedented 2.2 Million Enforcement Actions Protecting Americans Across the Nation",
     },
@@ -42,7 +42,7 @@ export const newsItems = [
     url: "https://www.uscis.gov/newsroom/news-releases/under-president-trumps-leadership-uscis-takes-unprecedented-22-million-enforcement-actions",
   },
   {
-    id: 72,
+    id: 74,
     title: {
       en: "Suburban Chicago Man Sentenced for Staging Robberies to Help Others Fraudulently Apply for Immigration Visas",
     },
@@ -56,7 +56,7 @@ export const newsItems = [
     url: "https://www.uscis.gov/newsroom/news-releases/suburban-chicago-man-sentenced-for-staging-robberies-to-help-others-fraudulently-apply-for",
   },
   {
-    id: 71,
+    id: 73,
     title: {
       en: "Litigation-Related Update: Sileiri Doe Class Members May Request Reopening or Reconsideration of an Adverse Decision Without a Fee",
     },
@@ -70,7 +70,21 @@ export const newsItems = [
     url: "https://www.uscis.gov/newsroom/alerts/litigation-related-update-sileiri-doe-class-members-may-request-reopening-or-reconsideration-of-an",
   },
   {
-    id: 70,
+    id: 72,
+    title: {
+      en: "Alien from South Africa Charged with Unlawful Voting",
+    },
+    date: "October 22, 2026",
+    dateEs: "22 de octubre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "A South African alien and lawful permanent resident was charged with unlawfully voting in the November 2024 federal election. U.S. Citizenship and Immigration Services provided valuable assistance during the investigation.",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/alien-from-south-africa-charged-with-unlawful-voting",
+  },
+  {
+    id: 71,
     title: {
       en: "Aliens in Idaho Charged for Illegal Voting",
     },
@@ -84,7 +98,7 @@ export const newsItems = [
     url: "https://www.uscis.gov/newsroom/news-releases/aliens-in-idaho-charged-for-illegal-voting",
   },
   {
-    id: 69,
+    id: 70,
     title: {
       en: "Grocery Store Manager Convicted of Immigration Document Fraud, Obstruction of Two Federal Labor Investigations, and Conspiracy",
     },
@@ -98,7 +112,7 @@ export const newsItems = [
     url: "https://www.uscis.gov/newsroom/news-releases/grocery-store-manager-convicted-of-immigration-document-fraud-obstruction-of-two-federal-labor",
   },
   {
-    id: 68,
+    id: 69,
     title: {
       en: "Six Charged in Large-Scale Marriage Fraud Ring",
     },
@@ -110,6 +124,20 @@ export const newsItems = [
     },
     source: "USCIS Newsroom",
     url: "https://www.uscis.gov/newsroom/news-releases/six-charged-in-large-scale-marriage-fraud-ring",
+  },
+  {
+    id: 68,
+    title: {
+      en: "Canadian Alien Charged with Illegal Voting",
+    },
+    date: "October 20, 2026",
+    dateEs: "20 de octubre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "A grand jury returned an indictment charging Sandra Madeline Watson, 59, of Louisville, with illegal voting by an alien in a federal election.",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/canadian-alien-charged-with-illegal-voting",
   },
   {
     id: 67,
