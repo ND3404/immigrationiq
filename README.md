@@ -103,10 +103,6 @@ The run log states which path won (`✓ fetched via ScraperAPI` /
 `✓ fetched via Wayback Machine`), so you can see over time whether the proxy is
 holding up or Wayback is covering for it.
 
-A separate staleness alarm (`scripts/check-bulletin-freshness.js`) fails the run
-if the committed data is more than 40 days old — one publish cycle of slack —
-so a fetcher that silently stops working surfaces within ~10 days.
-
 ### The `SCRAPER_API_KEY` secret
 
 The proxy key lives in the repo's GitHub Actions secrets as `SCRAPER_API_KEY`

@@ -134,7 +134,7 @@ export const visaBulletinDecember2026 = {
   year: 2026,
   label: 'December 2026',
   // The page gives no separate publish date; the November 13 demand cutoff is
-  // the date the bulletin itself carries, so it anchors the staleness alarm.
+  // the date the bulletin itself carries.
   publishedDate: '2026-11-13',
   // Manually populated from the official travel.state.gov December 2026
   // bulletin, because the automated proxy/archive paths cannot reach
@@ -216,7 +216,7 @@ export const visaBulletinNovember2026 = {
   year: 2026,
   label: 'November 2026',
   // The page gives no separate publish date; the October 5 demand cutoff is
-  // the date the bulletin itself carries, so it anchors the staleness alarm.
+  // the date the bulletin itself carries.
   publishedDate: '2026-10-05',
   // Manually populated from the official travel.state.gov November 2026
   // bulletin, because the automated proxy/archive paths cannot reach
