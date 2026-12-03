@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   CalendarDays, ExternalLink, ArrowUp, ArrowDown, Minus,
-  Users, Briefcase, Info,
+  Users, Briefcase, Info, AlertTriangle,
 } from 'lucide-react';
 import {
   CHARGEABILITY_AREAS,
@@ -63,6 +63,33 @@ function MovementCell({ value, prevValue }) {
   );
 }
 
+// Optional bulletin-level advisory (e.g. a Section B retrogression warning).
+// 'warning' uses the DisclaimerBanner gold, one shade deeper plus LawyerTip's
+// left rule so it stands apart from the pale-gold filing-chart strip above it;
+// 'info' uses LawyerTip's muted blue. Renders nothing when absent.
+const ADVISORY_STYLES = {
+  warning: { Icon: AlertTriangle, bg: 'var(--color-accent-100)', rule: 'var(--color-accent-500)', icon: 'var(--color-accent-700)', text: 'var(--color-accent-900)', tKey: 'vbAdvisoryWarning' },
+  info:    { Icon: Info,          bg: 'var(--color-primary-50)', rule: 'var(--color-primary-300)', icon: 'var(--color-primary-500)', text: 'var(--color-text)',      tKey: 'vbAdvisoryInfo' },
+};
+
+function AdvisoryBanner({ advisory, language, t }) {
+  const message = advisory?.[language] ?? advisory?.en;
+  if (!message) return null;
+  const s = ADVISORY_STYLES[advisory.severity] ?? ADVISORY_STYLES.info;
+  return (
+    <div
+      role={advisory.severity === 'warning' ? 'alert' : 'note'}
+      className="px-5 sm:px-6 py-3 flex items-start gap-2"
+      style={{ backgroundColor: s.bg, borderLeft: `4px solid ${s.rule}`, borderBottom: '1px solid var(--color-border)' }}
+    >
+      <s.Icon className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: s.icon }} aria-hidden />
+      <p className="min-w-0 text-xs sm:text-sm leading-snug break-words" style={{ color: s.text }}>
+        <strong>{t(s.tKey)}:</strong> {message}
+      </p>
+    </div>
+  );
+}
+
 // `hideOnMobile` collapses a column below the md breakpoint via CSS only, so no
 // viewport JS / resize listener is needed and there's no hydration flash. The
 // caller decides which Central America columns duplicate Worldwide.
@@ -89,7 +116,7 @@ export default function VisaBulletinDashboard({
   defaultChart = 'finalActionDates',
   className = '',
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [section, setSection] = useState(defaultSection);
   const [chart, setChart] = useState(defaultChart);
 
@@ -186,6 +213,8 @@ export default function VisaBulletinDashboard({
           <span style={{ color: 'var(--color-text-light)' }}>{t('vbFilingChartNote')}</span>
         </p>
       </div>
+
+      <AdvisoryBanner advisory={bulletin.advisory} language={language} t={t} />
 
       {/* Toggles */}
       <div className="px-5 sm:px-6 pt-4 flex flex-wrap items-center gap-2">

@@ -128,10 +128,7 @@ export const EMPLOYMENT_CATEGORIES = [
 // 22JUL06 → 01AUG06, F4 Philippines 15MAY08 → 15MAY09, F3 Mexico
 // 15JUL01 → 15JUL02.
 //
-// ADVISORY (Section B): State Dept says immigrant visa issuance rates have
-// decreased in light of Presidential Proclamations 10949 and 10998, and that
-// retrogression may be necessary in the upcoming months. The data model has
-// no bulletin-level notes/advisory field, so the warning is recorded here.
+// Section B carries a retrogression warning — surfaced to users via `advisory`.
 export const visaBulletinDecember2026 = {
   month: 'December',
   year: 2026,
@@ -150,6 +147,14 @@ export const visaBulletinDecember2026 = {
   uscisFilingChart: {
     family: 'datesForFiling',
     employment: 'datesForFiling',
+  },
+  // Optional bulletin-level advisory: { en, es, severity: 'info' | 'warning' }.
+  // A faithful summary of the bulletin's own text, not legal advice. Omit it
+  // in months without one and the dashboard renders nothing.
+  advisory: {
+    severity: 'warning',
+    en: 'The State Department notes that immigrant visa issuance rates have decreased following Presidential Proclamations 10949 and 10998. Retrogression may be necessary in upcoming months — if your priority date is current now, consider acting sooner rather than later.',
+    es: 'El Departamento de Estado indica que las tasas de emisión de visas de inmigrante han disminuido tras las Proclamaciones Presidenciales 10949 y 10998. Puede ser necesaria una retrogresión en los próximos meses — si su fecha de prioridad está vigente ahora, considere actuar cuanto antes.',
   },
   family: {
     finalActionDates: {
