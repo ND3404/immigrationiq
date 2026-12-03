@@ -46,7 +46,6 @@ function parseArgs(argv) {
 }
 
 function log(...args) { console.log('[fetch-news]', ...args); }
-function warn(...args) { console.warn('[fetch-news]', ...args); }
 
 function decodeEntities(s) {
   return String(s)

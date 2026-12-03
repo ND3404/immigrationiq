@@ -8,6 +8,7 @@ export default function useInView({ threshold = 0.15, rootMargin = '0px 0px -40p
     const node = ref.current;
     if (!node) return;
     if (typeof IntersectionObserver === 'undefined') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- no IntersectionObserver: show content immediately
       setInView(true);
       return;
     }

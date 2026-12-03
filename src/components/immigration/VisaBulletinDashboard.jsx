@@ -34,7 +34,6 @@ function valueColor(value) {
 
 function MovementCell({ value, prevValue }) {
   const cmp = compareBulletinCells(value, prevValue);
-  const showArrow = cmp.direction === 'forward' || cmp.direction === 'backward';
   const arrowColor =
     cmp.direction === 'forward'  ? 'var(--color-success-500)' :
     cmp.direction === 'backward' ? 'var(--color-secondary-500)' :

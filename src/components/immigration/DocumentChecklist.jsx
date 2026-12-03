@@ -12,6 +12,7 @@ export default function DocumentChecklist({ documents, visaType, extraInfo = [] 
     } else {
       setItems(documents.map((doc, i) => ({ id: `${visaType}-${i}`, label: doc, checked: false, tip: extraInfo[i] || '' })));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- tips only seed a new list; changing them mustn't wipe progress
   }, [documents, visaType]);
 
   const toggle = (id) => {

@@ -27,6 +27,7 @@ export default function Chat() {
     } else if (q) {
       setInput(q);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount-only: auto-send ?q= once, never re-send
   }, []);
 
   useEffect(() => {

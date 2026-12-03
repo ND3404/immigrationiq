@@ -40,6 +40,7 @@ export const RELATIONSHIPS = ['spouse', 'parent', 'child', 'sibling'];
 // Predicate helpers — read by IntakeWizard and the mapper.
 const isRelationship = (...values) => (a) => values.includes(a.relationship_type);
 const equals = (key, value) => (a) => a[key] === value;
+// eslint-disable-next-line no-unused-vars -- predicate helper kept for upcoming intake steps
 const truthy = (key) => (a) => Boolean(a[key]);
 
 const intakeSchema = {

@@ -2,7 +2,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { ArrowLeft, MessageSquare, ExternalLink, AlertTriangle, CheckCircle, FileText, DollarSign, Clock, Printer, ChevronDown, ChevronUp, CalendarCheck, Users } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { getCategoryById, categories } from '../data/categories';
+import { getCategoryById } from '../data/categories';
 import StepTimeline from '../components/immigration/StepTimeline';
 import ProcessingTimeBadge from '../components/immigration/ProcessingTimeBadge';
 import DocumentChecklist from '../components/immigration/DocumentChecklist';

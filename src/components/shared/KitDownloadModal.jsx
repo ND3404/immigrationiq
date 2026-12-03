@@ -22,6 +22,7 @@ export default function KitDownloadModal({ isOpen, onClose, kitName }) {
 
   useEffect(() => {
     if (isOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reset the form each time the modal opens
       setEmail('');
       setStatus('idle');
       setErrorMsg('');
