@@ -117,7 +117,86 @@ export const EMPLOYMENT_CATEGORIES = [
 ];
 
 // ────────────────────────────────────────────────────────────────────────────
-// NOVEMBER 2026 — current bulletin (manual population from the official page)
+// DECEMBER 2026 — current bulletin (manual population from the official page)
+// ────────────────────────────────────────────────────────────────────────────
+// Number 21, Volume XI (demand cutoff November 13, 2026). Zero retrogressions.
+//
+// Employment is unchanged from November on both charts except EB-5 Unreserved
+// China (01DEC16 → 01JAN17 on Final Action). Family movement is modest:
+// F2A 22OCT26 → 22NOV26 (still "C" on Dates for Filing), F4 India
+// (FAD 15DEC06 → 15FEB07, DFF 01FEB07 → 15AUG07), F3 Philippines
+// 22JUL06 → 01AUG06, F4 Philippines 15MAY08 → 15MAY09, F3 Mexico
+// 15JUL01 → 15JUL02.
+//
+// ADVISORY (Section B): State Dept says immigrant visa issuance rates have
+// decreased in light of Presidential Proclamations 10949 and 10998, and that
+// retrogression may be necessary in the upcoming months. The data model has
+// no bulletin-level notes/advisory field, so the warning is recorded here.
+export const visaBulletinDecember2026 = {
+  month: 'December',
+  year: 2026,
+  label: 'December 2026',
+  // The page gives no separate publish date; the November 13 demand cutoff is
+  // the date the bulletin itself carries, so it anchors the staleness alarm.
+  publishedDate: '2026-11-13',
+  // Manually populated from the official travel.state.gov December 2026
+  // bulletin, because the automated proxy/archive paths cannot reach
+  // Cloudflare-fronted DoS from CI.
+  fetchSource: 'manual',
+  fetchedAt: '2026-12-03T02:01:55.857Z',
+  sourceUrl: 'https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html',
+  // USCIS AoS filing-chart designation confirmed at uscis.gov/visabulletininfo:
+  // Family → Dates for Filing, Employment → Dates for Filing (same as Oct/Nov).
+  uscisFilingChart: {
+    family: 'datesForFiling',
+    employment: 'datesForFiling',
+  },
+  family: {
+    finalActionDates: {
+      F1:  { all: '22JAN21', china: '22JAN21', india: '22JAN21', mexico: '22SEP08', philippines: '01NOV13' },
+      F2A: { all: '22NOV26', china: '22NOV26', india: '22NOV26', mexico: '22MAY26', philippines: '22NOV26' },
+      F2B: { all: '22AUG20', china: '22AUG20', india: '22AUG20', mexico: '15MAY10', philippines: '01OCT13' },
+      F3:  { all: '22OCT15', china: '22OCT15', india: '22OCT15', mexico: '15JUL02', philippines: '01AUG06' },
+      F4:  { all: '22OCT12', china: '22OCT12', india: '15FEB07', mexico: '22APR01', philippines: '15MAY09' },
+    },
+    datesForFiling: {
+      F1:  { all: '01FEB21', china: '01FEB21', india: '01FEB21', mexico: '01DEC08', philippines: '22APR15' },
+      F2A: { all: 'C'      , china: 'C'      , india: 'C'      , mexico: 'C'      , philippines: 'C' },
+      F2B: { all: '01SEP20', china: '01SEP20', india: '01SEP20', mexico: '22MAR11', philippines: '01OCT14' },
+      F3:  { all: '01NOV15', china: '01NOV15', india: '01NOV15', mexico: '01DEC02', philippines: '22OCT06' },
+      F4:  { all: '01NOV12', china: '01NOV12', india: '15AUG07', mexico: '30APR01', philippines: '15NOV09' },
+    },
+  },
+  employment: {
+    finalActionDates: {
+      EB1:            { all: 'C'      , china: '01AUG23', india: '01FEB23', mexico: 'C'      , philippines: 'C' },
+      EB2:            { all: '01APR25', china: '01OCT21', india: '01NOV13', mexico: '01APR25', philippines: '01APR25' },
+      EB3:            { all: '15JUN24', china: '22JAN22', india: '22JAN14', mexico: '15JUN24', philippines: '15AUG23' },
+      EB3_OTHER:      { all: '01JUN22', china: '01OCT19', india: '22JAN14', mexico: '01JUN22', philippines: '01JAN22' },
+      EB4:            { all: '15DEC22', china: '15DEC22', india: '15DEC22', mexico: '15DEC22', philippines: '15DEC22' },
+      EB4_RELIGIOUS:  { all: '15DEC22', china: '15DEC22', india: '15DEC22', mexico: '15DEC22', philippines: '15DEC22' },
+      EB5_UNRESERVED: { all: 'C'      , china: '01JAN17', india: '01DEC23', mexico: 'C'      , philippines: 'C' },
+      EB5_RURAL:      { all: 'C'      , china: 'C'      , india: 'C'      , mexico: 'C'      , philippines: 'C' },
+      EB5_HIGH_UNEMP: { all: 'C'      , china: 'C'      , india: 'C'      , mexico: 'C'      , philippines: 'C' },
+      EB5_INFRA:      { all: 'C'      , china: 'C'      , india: 'C'      , mexico: 'C'      , philippines: 'C' },
+    },
+    datesForFiling: {
+      EB1:            { all: 'C'      , china: '01JUL24', india: '01JUL24', mexico: 'C'      , philippines: 'C' },
+      EB2:            { all: '15MAR26', china: '01JAN23', india: '15JAN15', mexico: '15MAR26', philippines: '15MAR26' },
+      EB3:            { all: '01AUG24', china: '01APR24', india: '15JAN15', mexico: '01AUG24', philippines: '01JAN24' },
+      EB3_OTHER:      { all: '01JUL22', china: '01OCT20', india: '15JAN15', mexico: '01JUL22', philippines: '01JUN22' },
+      EB4:            { all: '01JAN25', china: '01JAN25', india: '01JAN25', mexico: '01JAN25', philippines: '01JAN25' },
+      EB4_RELIGIOUS:  { all: '01JAN25', china: '01JAN25', india: '01JAN25', mexico: '01JAN25', philippines: '01JAN25' },
+      EB5_UNRESERVED: { all: 'C'      , china: '01MAR21', india: '01MAY24', mexico: 'C'      , philippines: 'C' },
+      EB5_RURAL:      { all: 'C'      , china: 'C'      , india: 'C'      , mexico: 'C'      , philippines: 'C' },
+      EB5_HIGH_UNEMP: { all: 'C'      , china: 'C'      , india: 'C'      , mexico: 'C'      , philippines: 'C' },
+      EB5_INFRA:      { all: 'C'      , china: 'C'      , india: 'C'      , mexico: 'C'      , philippines: 'C' },
+    },
+  },
+};
+
+// ────────────────────────────────────────────────────────────────────────────
+// NOVEMBER 2026 — kept for month-over-month comparison (manual, official page)
 // ────────────────────────────────────────────────────────────────────────────
 // Number 20, Volume XI (demand cutoff October 5, 2026). Zero retrogressions.
 //
@@ -645,6 +724,6 @@ export const visaBulletinApril2026 = {
 };
 
 // Newest first.
-export const visaBulletinHistory = [visaBulletinNovember2026, visaBulletinOctober2026, visaBulletinSeptember2026, visaBulletinAugust2026];
-export const currentVisaBulletin = visaBulletinNovember2026;
-export const previousVisaBulletin = visaBulletinOctober2026;
+export const visaBulletinHistory = [visaBulletinDecember2026, visaBulletinNovember2026, visaBulletinOctober2026, visaBulletinSeptember2026];
+export const currentVisaBulletin = visaBulletinDecember2026;
+export const previousVisaBulletin = visaBulletinNovember2026;
