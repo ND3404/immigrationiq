@@ -5,11 +5,19 @@ name: Update Visa Bulletin & News
 # pick it up the morning it goes live, then stop until the next month.
 # The news fetcher runs in the same job so headlines stay fresh.
 #
+# On every other day of the month the workflow runs ONLY the staleness
+# alarm (scripts/check-bulletin-freshness.js), so it can warn in the last
+# week of a bulletin's coverage month and fail on the 1st of the next one.
+# The fetch steps are gated to the 9..16 cron (or a manual dispatch).
+#
 # Required secrets: only the default GITHUB_TOKEN — no extra setup.
 on:
   schedule:
-    # 12:00 UTC = 08:00 ET — daily on days 9..16 of every month
+    # 12:00 UTC = 08:00 ET — daily on days 9..16: fetch + news + alarm.
+    # Keep this string in sync with the `if:` on the fetch steps below.
     - cron: '0 12 9-16 * *'
+    # Every other day: staleness alarm only.
+    - cron: '0 12 1-8,17-31 * *'
   workflow_dispatch:
     inputs:
       month:
@@ -21,6 +29,9 @@ on:
 
 permissions:
   contents: write
+  # The staleness alarm reads this workflow's earlier runs so it fails only
+  # once per month.
+  actions: read
 
 jobs:
   update:
@@ -39,7 +50,15 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
+        if: github.event_name != 'schedule' || github.event.schedule == '0 12 9-16 * *'
         run: npm ci
+
+      # Report how stale the committed data is before we touch the network, so
+      # the log shows the starting state even if a later step explodes. This
+      # form never fails the job — see the enforcing check at the end.
+      - name: Check bulletin freshness (pre-fetch report)
+        if: github.event_name != 'schedule' || github.event.schedule == '0 12 9-16 * *'
+        run: node scripts/check-bulletin-freshness.js --warn-only
 
       # The script now owns the exit-code semantics: it exits 0 both when it
       # updates the data and when the bulletin genuinely isn't published yet
@@ -48,6 +67,7 @@ jobs:
       # non-zero exit turns the run red and triggers the failure notification.
       - name: Fetch visa bulletin
         id: bulletin
+        if: github.event_name != 'schedule' || github.event.schedule == '0 12 9-16 * *'
         env:
           INPUT_MONTH: ${{ github.event.inputs.month }}
           INPUT_YEAR: ${{ github.event.inputs.year }}
@@ -64,7 +84,7 @@ jobs:
       # dead. The script exits 1 when the newsroom is unreachable and 2 when
       # the page parses to zero items, and either should be seen.
       - name: Fetch immigration news
-        if: always()
+        if: always() && (github.event_name != 'schedule' || github.event.schedule == '0 12 9-16 * *')
         run: node scripts/fetch-news.js
 
       # if:always() from here down so a blocked bulletin doesn't strand an
@@ -98,3 +118,15 @@ jobs:
       - name: Skip — nothing to commit
         if: always() && steps.diff.outputs.changed != 'true'
         run: echo "No new bulletin or news content — exiting cleanly."
+
+      # Runs last, and always, so a stale-data failure never blocks the news
+      # fetch or a working bulletin fetch. Fails once today is past the last
+      # day of the month the current bulletin covers — but only on the first
+      # run of a calendar month that finds it stale; later runs that month
+      # log a ::warning:: instead, so a missed update is one red email per
+      # month. Warns (green) during the 7 days before the fail date.
+      - name: Enforce bulletin freshness
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-bulletin-freshness.js

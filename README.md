@@ -103,6 +103,24 @@ The run log states which path won (`✓ fetched via ScraperAPI` /
 `✓ fetched via Wayback Machine`), so you can see over time whether the proxy is
 holding up or Wayback is covering for it.
 
+A separate staleness alarm (`scripts/check-bulletin-freshness.js`) runs last in
+every workflow run, and the workflow also runs it alone on the days outside the
+9th–16th fetch window. It keys off the month the current bulletin **covers**
+(not its publish/demand-cutoff date):
+
+- **Warning** (run stays green, `::warning::` notice) during the last 7 days of
+  the coverage month — the next bulletin is due.
+- **Fail** once today is past the last day of the coverage month — the site is
+  serving a bulletin for a month that has ended. A December bulletin fails
+  from January 1.
+- To keep it to one red email per month, only the first run of a calendar
+  month that finds the data stale fails; later runs that month log a warning.
+  It reads the workflow's earlier runs via the GitHub API to tell.
+
+Since the bulletin is currently populated by hand, this is what catches a
+missed monthly update. Simulate a date locally with
+`node scripts/check-bulletin-freshness.js --today=2027-01-01`.
+
 ### The `SCRAPER_API_KEY` secret
 
 The proxy key lives in the repo's GitHub Actions secrets as `SCRAPER_API_KEY`
