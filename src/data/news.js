@@ -1,5 +1,89 @@
 export const newsItems = [
   {
+    id: 83,
+    title: {
+      en: "USCIS Updated Guidance on Address Reporting Requirements",
+    },
+    date: "December 9, 2026",
+    dateEs: "9 de diciembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "U.S. Citizenship and Immigration Services (USCIS) has updated policy guidance to clarify change-of-address reporting requirements for aliens in the United States and the consequences of failing to comply.",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/alerts/uscis-updated-guidance-on-address-reporting-requirements",
+  },
+  {
+    id: 82,
+    title: {
+      en: "31 Foreign Nationals, Including Illegal Aliens, Indicted in $730 Million ACA Enrollment Fraud Scheme",
+    },
+    date: "December 8, 2026",
+    dateEs: "8 de diciembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "Indictment alleges defendants fraudulently obtained health insurance broker licenses and mass-enrolled fictitious people in health insurance policies subsidized by the federal government",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/31-foreign-nationals-including-illegal-aliens-indicted-in-730-million-aca-enrollment-fraud-scheme",
+  },
+  {
+    id: 81,
+    title: {
+      en: "Alien from India Charged with False Claim of U.S. Citizenship and Unlawful Voting in 2024 Election",
+    },
+    date: "December 4, 2026",
+    dateEs: "4 de diciembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "A federal grand jury in the District of Minnesota returned an indictment charging Shruti Chola, an alien from India, with knowingly making a false claim of U.S. citizenship to vote and unlawfully voting in the Nov. 5, 2024, general election. U.S. Citizenship and Immigration…",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/alien-from-india-charged-with-false-claim-of-us-citizenship-and-unlawful-voting-in-2024-election",
+  },
+  {
+    id: 80,
+    title: {
+      en: "Alien from Bosnia Charged with False Claim of U.S. Citizenship and Unlawful Voting in 2024 Election",
+    },
+    date: "December 4, 2026",
+    dateEs: "4 de diciembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "A federal grand jury in the District of Minnesota returned an indictment charging Admir Didovic, an alien from Bosnia, with knowingly making a false claim of U.S. citizenship to vote and unlawfully voting in the Nov. 5, 2024, general election. U.S. Citizenship and Immigration…",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/alien-from-bosnia-charged-with-false-claim-of-us-citizenship-and-unlawful-voting-in-2024-election",
+  },
+  {
+    id: 79,
+    title: {
+      en: "Two Individuals Charged in Separate Complaints With Voter Fraud",
+    },
+    date: "December 4, 2026",
+    dateEs: "4 de diciembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "U.S. Attorney Michael DiGiacomo announced that Jacques Beaumont, 68, of Buffalo, and Wendy Lynn Harrison, 69, of Franklinville, were charged with voter fraud in separate criminal complaints. U.S. Citizenship and Immigration Services supported the investigation.",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/two-individuals-charged-in-separate-complaints-with-voter-fraud",
+  },
+  {
+    id: 78,
+    title: {
+      en: "Oakdale Visa Fraud Scheme Ringleader Sentenced to 10 Years in Federal Prison; Four Co-Conspirators Also Sentenced to Five Years Each",
+    },
+    date: "November 23, 2026",
+    dateEs: "23 de noviembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "U.S. Citizenship and Immigration Services assisted in an investigation leading to the sentencing of Chandrakant “Lala” Patel, 40, of Oakdale, La., to 120 months in federal prison for conspiracy to commit visa fraud and engaging in monetary transactions in property derived from…",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/oakdale-visa-fraud-scheme-ringleader-sentenced-to-10-years-in-federal-prison-four-co-conspirators",
+  },
+  {
     id: 77,
     title: {
       en: "Cuban Aliens and Florida Man Sentenced for Their Roles in an International Alien Smuggling, Asylum Fraud, and Money Laundering Conspiracy",
