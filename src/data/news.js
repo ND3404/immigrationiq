@@ -1,5 +1,33 @@
 export const newsItems = [
   {
+    id: 85,
+    title: {
+      en: "DHS Terminates Chain Migration Loopholes Prone to Fraud and Abuse, Threats to National Security",
+    },
+    date: "December 10, 2026",
+    dateEs: "10 de diciembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "Effective Dec. 11, 2026, as directed by President Trump’s January 2025 Executive Order on “Securing Our Borders,” the Department of Homeland Security (DHS) will terminate the Family Reunification Parole (FRP) loopholes for nationals of Colombia, Cuba, Ecuador, El Salvador,…",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security",
+  },
+  {
+    id: 84,
+    title: {
+      en: "DHS Terminates Temporary Protected Status for Lebanon",
+    },
+    date: "December 10, 2026",
+    dateEs: "10 de diciembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "Temporary Protected Status was always meant to be just that – temporary",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-temporary-protected-status-for-lebanon",
+  },
+  {
     id: 83,
     title: {
       en: "USCIS Updated Guidance on Address Reporting Requirements",
