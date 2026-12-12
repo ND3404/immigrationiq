@@ -1,5 +1,19 @@
 export const newsItems = [
   {
+    id: 86,
+    title: {
+      en: "Federal Grand Jury Returns Indictment Against Two Louisville Men in Visa Fraud Conspiracy",
+    },
+    date: "December 11, 2026",
+    dateEs: "11 de diciembre de 2026",
+    category: "USCIS Policy",
+    summary: {
+      en: "An indictment was returned on Dec. 2 charging two Louisville men in connection with a conspiracy to commit visa fraud for their roles in staging an armed robbery of a convenience store for the purpose of allowing purported store clerks who were present to falsely claim they…",
+    },
+    source: "USCIS Newsroom",
+    url: "https://www.uscis.gov/newsroom/news-releases/federal-grand-jury-returns-indictment-against-two-louisville-men-in-visa-fraud-conspiracy",
+  },
+  {
     id: 85,
     title: {
       en: "DHS Terminates Chain Migration Loopholes Prone to Fraud and Abuse, Threats to National Security",
